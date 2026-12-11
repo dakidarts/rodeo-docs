@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Testing · RODEO Documentation</title>
+<meta name="description" content="The automated gates and the manual checklist before a release.">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="canonical" href="https://rodeo.dakidarts.com/testing.html">
+<meta property="og:title" content="Testing · RODEO Documentation">
+<meta property="og:description" content="The automated gates and the manual checklist before a release.">
+<meta property="og:image" content="https://rodeo.dakidarts.com/assets/shots/home.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script>(function(){try{var t=localStorage.getItem('rodeo-docs-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<header class="doc-topbar">
+<button class="doc-icon-btn doc-menu-btn" type="button" data-menu-toggle aria-label="Open navigation" aria-expanded="false"><i class="bi bi-list" aria-hidden="true"></i></button>
+<a class="doc-brand" href="index.html">RODEO<span class="star" aria-hidden="true">&#10022;</span><small>DOCS / 1.0.0</small></a>
+<nav class="doc-topnav" aria-label="Top navigation">
+<a href="features.html">Features</a><a href="overview.html">Manual</a><a href="deployment.html">Deploy</a>
+<a href="https://demo-rodeo.dakidarts.com" target="_blank" rel="noopener">Live demo</a>
+<a class="buy" href="https://dakidarts.com/shop/rodeo" target="_blank" rel="noopener">Buy the script</a>
+<button class="doc-icon-btn" type="button" data-search-open aria-label="Search"><i class="bi bi-search" aria-hidden="true"></i></button>
+<button class="doc-icon-btn" type="button" data-theme-toggle aria-label="Switch theme"><i class="bi bi-sun" aria-hidden="true"></i></button>
+</nav>
+</header>
+<div class="doc-shell">
+<aside class="doc-side" id="docsNav">
+<button class="doc-side-search" type="button" data-search-open><i class="bi bi-search" aria-hidden="true"></i> Search the manual <kbd>&#8984;K</kbd></button>
+<div class="doc-side-group"><span class="doc-side-label">Start here</span><a class="doc-side-link" href="overview.html">Overview</a><a class="doc-side-link" href="installation.html">Installation</a><a class="doc-side-link" href="configuration.html">Configuration</a></div><div class="doc-side-group"><span class="doc-side-label">Product</span><a class="doc-side-link" href="features.html">Features</a><a class="doc-side-link" href="content-studio.html">Content Studio</a><a class="doc-side-link" href="commerce.html">Commerce</a><a class="doc-side-link" href="services.html">Services</a><a class="doc-side-link" href="email-studio.html">Email &amp; newsletter</a><a class="doc-side-link" href="operations.html">Operations</a></div><div class="doc-side-group"><span class="doc-side-label">Operate</span><a class="doc-side-link" href="deployment.html">Deployment</a><a class="doc-side-link" href="licensing.html">Licensing</a><a class="doc-side-link" href="updates.html">Updates</a><a class="doc-side-link" href="distribution.html">Distribution</a><a class="doc-side-link is-active" href="testing.html">Testing</a></div><div class="doc-side-group"><span class="doc-side-label">Reference</span><a class="doc-side-link" href="reference.html">Reference</a></div>
+<div class="doc-side-card"><strong>Live demo</strong><p>The full RODEO site, running on Dakidarts&#174; servers.</p><a href="https://demo-rodeo.dakidarts.com" target="_blank" rel="noopener">Open demo &#8594;</a></div>
+<div class="doc-side-meta"><span>Version 1.0.0</span><span>Django 5.2</span><span>Dakidarts&#174; / Codester</span></div>
+</aside>
+<div class="doc-main">
+<article class="doc-article">
+<div class="doc-crumbs"><a href="index.html">Docs</a><span aria-hidden="true">/</span><span>Operate</span><span aria-hidden="true">/</span><span>Testing</span></div>
+<span class="doc-kicker">Operate / Quality</span>
+<h1>Testing</h1>
+<p class="lede">The automated gates and the manual checklist before a release.</p>
+<p>The test suite is the release gate. It runs against SQLite, a temporary media root and the locmem email backend, with no network access.</p><h2>Run it</h2><span class="kicker">bash</span><pre><code>.venv/bin/python -m pytest --disable-warnings --ignore=tests/e2e
+.venv/bin/python -m pytest tests/test_cms.py -q
+RUN_E2E=1 .venv/bin/python -m pytest tests/e2e -q   # needs Playwright</code></pre><h2>Coverage map</h2><table><thead><tr><th>Area</th><th>What is tested</th></tr></thead><tbody><tr><td>Core</td><td>UUID models, settings, theme validation, CSP nonces, contrast, sanitizer, middleware</td></tr><tr><td>CMS</td><td>Block registry, renderer, previews, editor API, drafts, conflicts, locks, revisions, parts, presets, media</td></tr><tr><td>Commerce</td><td>Cart merge, orders, payments, webhook signatures and replay, downloads, coupons, bundles, reviews, wishlists, currencies</td></tr><tr><td>Content</td><td>Collections, detail pages, comments, likes, feeds, search</td></tr><tr><td>Dashboard</td><td>Every resource list, settings tabs, analytics, permissions, pagination</td></tr><tr><td>Newsletter</td><td>Subscribe, confirm, unsubscribe, preferences, segments, campaigns, providers, tracking, webhooks</td></tr><tr><td>Services</td><td>Inquiry to engagement, proposals, invoices, payment, deliverables, careers</td></tr><tr><td>Support</td><td>Contact form, inbox, tickets, portal, inbound email</td></tr><tr><td>Licensing</td><td>Edition gates, activation, certificate verification, offline grace, middleware enforcement</td></tr><tr><td>Accounts</td><td>Signup, login, roles, MFA, invitations, account data</td></tr><tr><td>Distribution</td><td>Edition markers, archive contents, deployment files</td></tr></tbody></table><h2>Browser QA checklist</h2><ul><li>Home deck: wheel, next/prev, keyboard, menu shortcuts, swipe.</li><li>Menu and language switch on mobile.</li><li>Studio: add, reorder, edit, save, publish, conflict, restore, preview devices.</li><li>Shop: add to cart, update quantity, coupon, checkout sandbox.</li><li>Support: send the contact form and reply from Space.</li><li>390px, 768px and desktop: no horizontal overflow, drawers usable, footer not covering controls.</li><li>Arabic: RTL direction and readable layout.</li><li>Light and dark themes on every surface.</li></ul><h2>Rules</h2><ul><li>Every feature change adds or updates a test.</li><li>Run the whole suite before committing or building a distribution.</li><li>Never commit with failing tests.</li></ul>
+</article><div class="doc-pager"><a href="distribution.html"><span>Previous</span><b>Distribution</b></a><a class="next" href="reference.html"><span>Next</span><b>Reference</b></a></div>
+<footer class="doc-footer">
+<span>&copy; 2026 Dakidarts&#174;. RODEO Documentation.</span>
+<div class="cols">
+<div><strong>Product</strong><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></div>
+<div><strong>Operate</strong><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="updates.html">Updates</a></div>
+<div><strong>Links</strong><a href="https://demo-rodeo.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/rodeo" target="_blank" rel="noopener">Buy on Dakidarts</a><a href="https://www.codester.com/" target="_blank" rel="noopener">Codester</a></div>
+</div>
+</footer>
+</div>
+</div>
+<div class="search-modal" id="docsSearch" role="dialog" aria-modal="true" aria-label="Search the manual" aria-hidden="true">
+<div class="search-box">
+<input type="search" placeholder="Search the manual…" aria-label="Search the manual" data-search-input autocomplete="off">
+<div class="search-results" data-search-results></div>
+</div>
+</div>
+<div class="lightbox" id="shotLightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" aria-hidden="true">
+<div class="lightbox-bar"><span data-lightbox-count>01 / 01</span><span data-lightbox-caption></span><button class="lightbox-close" type="button" data-lightbox-close>Close &#10005;</button></div>
+<button class="lightbox-nav prev" type="button" data-lightbox-prev aria-label="Previous screenshot">&#8592;</button>
+<img data-lightbox-image alt="">
+<button class="lightbox-nav next" type="button" data-lightbox-next aria-label="Next screenshot">&#8594;</button>
+</div>
+<script src="assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reference · RODEO Documentation</title>
+<meta name="description" content="Environment variables, commands, webhooks, health and URLs.">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="canonical" href="https://rodeo.dakidarts.com/reference.html">
+<meta property="og:title" content="Reference · RODEO Documentation">
+<meta property="og:description" content="Environment variables, commands, webhooks, health and URLs.">
+<meta property="og:image" content="https://rodeo.dakidarts.com/assets/shots/home.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script>(function(){try{var t=localStorage.getItem('rodeo-docs-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<header class="doc-topbar">
+<button class="doc-icon-btn doc-menu-btn" type="button" data-menu-toggle aria-label="Open navigation" aria-expanded="false"><i class="bi bi-list" aria-hidden="true"></i></button>
+<a class="doc-brand" href="index.html">RODEO<span class="star" aria-hidden="true">&#10022;</span><small>DOCS / 1.0.0</small></a>
+<nav class="doc-topnav" aria-label="Top navigation">
+<a href="features.html">Features</a><a href="overview.html">Manual</a><a href="deployment.html">Deploy</a>
+<a href="https://demo-rodeo.dakidarts.com" target="_blank" rel="noopener">Live demo</a>
+<a class="buy" href="https://dakidarts.com/shop/rodeo" target="_blank" rel="noopener">Buy the script</a>
+<button class="doc-icon-btn" type="button" data-search-open aria-label="Search"><i class="bi bi-search" aria-hidden="true"></i></button>
+<button class="doc-icon-btn" type="button" data-theme-toggle aria-label="Switch theme"><i class="bi bi-sun" aria-hidden="true"></i></button>
+</nav>
+</header>
+<div class="doc-shell">
+<aside class="doc-side" id="docsNav">
+<button class="doc-side-search" type="button" data-search-open><i class="bi bi-search" aria-hidden="true"></i> Search the manual <kbd>&#8984;K</kbd></button>
+<div class="doc-side-group"><span class="doc-side-label">Start here</span><a class="doc-side-link" href="overview.html">Overview</a><a class="doc-side-link" href="installation.html">Installation</a><a class="doc-side-link" href="configuration.html">Configuration</a></div><div class="doc-side-group"><span class="doc-side-label">Product</span><a class="doc-side-link" href="features.html">Features</a><a class="doc-side-link" href="content-studio.html">Content Studio</a><a class="doc-side-link" href="commerce.html">Commerce</a><a class="doc-side-link" href="services.html">Services</a><a class="doc-side-link" href="email-studio.html">Email &amp; newsletter</a><a class="doc-side-link" href="operations.html">Operations</a></div><div class="doc-side-group"><span class="doc-side-label">Operate</span><a class="doc-side-link" href="deployment.html">Deployment</a><a class="doc-side-link" href="licensing.html">Licensing</a><a class="doc-side-link" href="updates.html">Updates</a><a class="doc-side-link" href="distribution.html">Distribution</a><a class="doc-side-link" href="testing.html">Testing</a></div><div class="doc-side-group"><span class="doc-side-label">Reference</span><a class="doc-side-link is-active" href="reference.html">Reference</a></div>
+<div class="doc-side-card"><strong>Live demo</strong><p>The full RODEO site, running on Dakidarts&#174; servers.</p><a href="https://demo-rodeo.dakidarts.com" target="_blank" rel="noopener">Open demo &#8594;</a></div>
+<div class="doc-side-meta"><span>Version 1.0.0</span><span>Django 5.2</span><span>Dakidarts&#174; / Codester</span></div>
+</aside>
+<div class="doc-main">
+<article class="doc-article">
+<div class="doc-crumbs"><a href="index.html">Docs</a><span aria-hidden="true">/</span><span>Reference</span><span aria-hidden="true">/</span><span>Reference</span></div>
+<span class="doc-kicker">Reference / All settings</span>
+<h1>Reference</h1>
+<p class="lede">Environment variables, commands, webhooks, health and URLs.</p>
+<p>Every knob in one place. Values come from <code>.env</code> or the dashboard settings.</p><h2>Environment variables</h2><table><thead><tr><th>Variable</th><th>Default</th><th>Purpose</th></tr></thead><tbody><tr><td>DJANGO_SECRET_KEY</td><td>Required in production</td><td>Signing, sessions and encrypted credentials</td></tr><tr><td>DJANGO_DEBUG</td><td>true</td><td>Debug mode; never true in production</td></tr><tr><td>DJANGO_ALLOWED_HOSTS</td><td>localhost,127.0.0.1</td><td>Comma-separated hosts</td></tr><tr><td>DJANGO_CSRF_TRUSTED_ORIGINS</td><td>http://localhost:8000</td><td>Comma-separated origins</td></tr><tr><td>DJANGO_SECURE_SSL_REDIRECT</td><td>on when not debug</td><td>Force HTTPS</td></tr><tr><td>DJANGO_SECURE_COOKIES</td><td>on when not debug</td><td>Secure session and CSRF cookies</td></tr><tr><td>POSTGRES_DB / USER / PASSWORD / HOST / PORT</td><td>SQLite when empty</td><td>Database connection</td></tr><tr><td>MEDIA_ROOT</td><td>media</td><td>Local media directory</td></tr><tr><td>AWS_STORAGE_BUCKET_NAME</td><td></td><td>Enables S3 public media</td></tr><tr><td>AWS_CLOUDFRONT_DOMAIN</td><td></td><td>CDN domain for media</td></tr><tr><td>EMAIL_HOST / PORT / USER / PASSWORD</td><td>localhost:587</td><td>SMTP</td></tr><tr><td>DEFAULT_FROM_EMAIL</td><td>RODEO <hello@rodeo.studio></td><td>Sender</td></tr><tr><td>STRIPE_SECRET_KEY / STRIPE_WEBHOOK_SECRET</td><td></td><td>Stripe payments</td></tr><tr><td>PAYPAL_CLIENT_ID / CLIENT_SECRET / WEBHOOK_ID</td><td></td><td>PayPal payments</td></tr><tr><td>FLUTTERWAVE_SECRET_KEY / WEBHOOK_SECRET</td><td></td><td>Flutterwave payments</td></tr><tr><td>DAKIDARTS_LICENSEHUB_URL</td><td>https://dakidarts.com</td><td>License hub</td></tr><tr><td>RODEO_EDITION</td><td>dakidarts</td><td>dakidarts, codester or demo (archives fix it)</td></tr><tr><td>RODEO_ENV</td><td>development</td><td>Set to demo for a read-only deployment</td></tr><tr><td>DEMO_ACCOUNT_PASSWORD</td><td>rodeo-demo</td><td>Demo staff password</td></tr><tr><td>DASHBOARD_PAGE_SIZE / PUBLIC_PAGE_SIZE</td><td>12 / 8</td><td>Pagination</td></tr><tr><td>ANALYTICS_RETENTION_DAYS</td><td>365</td><td>Analytics pruning</td></tr></tbody></table><h2>Management commands</h2><table><thead><tr><th>Command</th><th>Purpose</th></tr></thead><tbody><tr><td>manage.py migrate</td><td>Apply database migrations</td></tr><tr><td>manage.py seed_rodeo [--refresh|--demo]</td><td>Seed content, pages and demo data</td></tr><tr><td>manage.py createsuperuser</td><td>Create the owner account</td></tr><tr><td>manage.py collectstatic</td><td>Gather static files</td></tr><tr><td>manage.py compilemessages</td><td>Compile translations</td></tr><tr><td>manage.py publish_scheduled</td><td>Publish scheduled content</td></tr><tr><td>manage.py send_campaign</td><td>Send queued campaign batches</td></tr><tr><td>manage.py analytics_prune</td><td>Delete old analytics</td></tr><tr><td>manage.py cleanup_page_locks</td><td>Release expired editor locks</td></tr><tr><td>manage.py license_check</td><td>Re-validate the license</td></tr><tr><td>manage.py support_sla</td><td>Escalate overdue tickets</td></tr><tr><td>manage.py send_notification_digest</td><td>Email notification digests</td></tr><tr><td>manage.py backup</td><td>Archive the database and media</td></tr><tr><td>manage.py verify_backup</td><td>Check an archive</td></tr></tbody></table><h2>Webhooks</h2><table><thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead><tbody><tr><td>POST /webhooks/stripe/</td><td>Stripe events</td></tr><tr><td>POST /webhooks/paypal/</td><td>PayPal events</td></tr><tr><td>POST /webhooks/flutterwave/</td><td>Flutterwave events</td></tr><tr><td>POST /webhooks/email/&lt;provider&gt;/</td><td>Mailgun, Postmark, SendGrid events</td></tr><tr><td>POST /webhooks/inbound-email/&lt;provider&gt;/</td><td>Inbound mail to tickets</td></tr></tbody></table><h2>Health and tracking</h2><ul><li><code>GET /healthz</code> · JSON health for the process and database.</li><li><code>GET /robots.txt</code> · disallows Space, accounts, checkout, cart and preview.</li><li><code>GET /sitemap.xml</code> · public pages, posts, products, services, projects and releases.</li><li><code>GET /site.webmanifest</code> · PWA manifest from your branding.</li><li><code>GET /newsletter/open/&lt;uuid&gt;/</code> · open pixel.</li><li><code>GET /newsletter/click/&lt;uuid&gt;/</code> · link tracking.</li></ul><h2>Main URLs</h2><table><thead><tr><th>Path</th><th>Surface</th></tr></thead><tbody><tr><td>/</td><td>Home deck or CMS homepage</td></tr><tr><td>/space/</td><td>Staff dashboard</td></tr><tr><td>/space/editor/&lt;uuid&gt;/</td><td>Content Studio</td></tr><tr><td>/space/license/</td><td>License activation (Dakidarts edition)</td></tr><tr><td>/accounts/</td><td>Sign in, signup, password, MFA, social providers</td></tr><tr><td>/account/</td><td>Customer account area</td></tr><tr><td>/cart/ · /checkout/</td><td>Storefront checkout</td></tr><tr><td>/support/ticket/&lt;uuid&gt;/</td><td>Customer ticket portal</td></tr><tr><td>/preview/&lt;token&gt;/</td><td>Signed page preview</td></tr></tbody></table>
+</article><div class="doc-pager"><a href="testing.html"><span>Previous</span><b>Testing</b></a><span></span></div>
+<footer class="doc-footer">
+<span>&copy; 2026 Dakidarts&#174;. RODEO Documentation.</span>
+<div class="cols">
+<div><strong>Product</strong><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></div>
+<div><strong>Operate</strong><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="updates.html">Updates</a></div>
+<div><strong>Links</strong><a href="https://demo-rodeo.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/rodeo" target="_blank" rel="noopener">Buy on Dakidarts</a><a href="https://www.codester.com/" target="_blank" rel="noopener">Codester</a></div>
+</div>
+</footer>
+</div>
+</div>
+<div class="search-modal" id="docsSearch" role="dialog" aria-modal="true" aria-label="Search the manual" aria-hidden="true">
+<div class="search-box">
+<input type="search" placeholder="Search the manual…" aria-label="Search the manual" data-search-input autocomplete="off">
+<div class="search-results" data-search-results></div>
+</div>
+</div>
+<div class="lightbox" id="shotLightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" aria-hidden="true">
+<div class="lightbox-bar"><span data-lightbox-count>01 / 01</span><span data-lightbox-caption></span><button class="lightbox-close" type="button" data-lightbox-close>Close &#10005;</button></div>
+<button class="lightbox-nav prev" type="button" data-lightbox-prev aria-label="Previous screenshot">&#8592;</button>
+<img data-lightbox-image alt="">
+<button class="lightbox-nav next" type="button" data-lightbox-next aria-label="Next screenshot">&#8594;</button>
+</div>
+<script src="assets/docs.js"></script>
+</body>
+</html>

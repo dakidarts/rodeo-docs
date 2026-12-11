@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deployment · RODEO Documentation</title>
+<meta name="description" content="VPS layout, Gunicorn on 8062, Nginx, environment and backups.">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="canonical" href="https://rodeo.dakidarts.com/deployment.html">
+<meta property="og:title" content="Deployment · RODEO Documentation">
+<meta property="og:description" content="VPS layout, Gunicorn on 8062, Nginx, environment and backups.">
+<meta property="og:image" content="https://rodeo.dakidarts.com/assets/shots/home.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script>(function(){try{var t=localStorage.getItem('rodeo-docs-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<header class="doc-topbar">
+<button class="doc-icon-btn doc-menu-btn" type="button" data-menu-toggle aria-label="Open navigation" aria-expanded="false"><i class="bi bi-list" aria-hidden="true"></i></button>
+<a class="doc-brand" href="index.html">RODEO<span class="star" aria-hidden="true">&#10022;</span><small>DOCS / 1.0.0</small></a>
+<nav class="doc-topnav" aria-label="Top navigation">
+<a href="features.html">Features</a><a href="overview.html">Manual</a><a href="deployment.html" class="is-active">Deploy</a>
+<a href="https://demo-rodeo.dakidarts.com" target="_blank" rel="noopener">Live demo</a>
+<a class="buy" href="https://dakidarts.com/shop/rodeo" target="_blank" rel="noopener">Buy the script</a>
+<button class="doc-icon-btn" type="button" data-search-open aria-label="Search"><i class="bi bi-search" aria-hidden="true"></i></button>
+<button class="doc-icon-btn" type="button" data-theme-toggle aria-label="Switch theme"><i class="bi bi-sun" aria-hidden="true"></i></button>
+</nav>
+</header>
+<div class="doc-shell">
+<aside class="doc-side" id="docsNav">
+<button class="doc-side-search" type="button" data-search-open><i class="bi bi-search" aria-hidden="true"></i> Search the manual <kbd>&#8984;K</kbd></button>
+<div class="doc-side-group"><span class="doc-side-label">Start here</span><a class="doc-side-link" href="overview.html">Overview</a><a class="doc-side-link" href="installation.html">Installation</a><a class="doc-side-link" href="configuration.html">Configuration</a></div><div class="doc-side-group"><span class="doc-side-label">Product</span><a class="doc-side-link" href="features.html">Features</a><a class="doc-side-link" href="content-studio.html">Content Studio</a><a class="doc-side-link" href="commerce.html">Commerce</a><a class="doc-side-link" href="services.html">Services</a><a class="doc-side-link" href="email-studio.html">Email &amp; newsletter</a><a class="doc-side-link" href="operations.html">Operations</a></div><div class="doc-side-group"><span class="doc-side-label">Operate</span><a class="doc-side-link is-active" href="deployment.html">Deployment</a><a class="doc-side-link" href="licensing.html">Licensing</a><a class="doc-side-link" href="updates.html">Updates</a><a class="doc-side-link" href="distribution.html">Distribution</a><a class="doc-side-link" href="testing.html">Testing</a></div><div class="doc-side-group"><span class="doc-side-label">Reference</span><a class="doc-side-link" href="reference.html">Reference</a></div>
+<div class="doc-side-card"><strong>Live demo</strong><p>The full RODEO site, running on Dakidarts&#174; servers.</p><a href="https://demo-rodeo.dakidarts.com" target="_blank" rel="noopener">Open demo &#8594;</a></div>
+<div class="doc-side-meta"><span>Version 1.0.0</span><span>Django 5.2</span><span>Dakidarts&#174; / Codester</span></div>
+</aside>
+<div class="doc-main">
+<article class="doc-article">
+<div class="doc-crumbs"><a href="index.html">Docs</a><span aria-hidden="true">/</span><span>Operate</span><span aria-hidden="true">/</span><span>Deployment</span></div>
+<span class="doc-kicker">Operate / Ship</span>
+<h1>Deployment</h1>
+<p class="lede">VPS layout, Gunicorn on 8062, Nginx, environment and backups.</p>
+<p>RODEO runs as a Gunicorn service behind Nginx, with WhiteNoise for static files and optional S3 + CloudFront for media.</p><h2>The Dakidarts demo</h2><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>App directory</td><td><code>/home/dakid/djapps/kinetika</code></td></tr><tr><td>Process</td><td>Gunicorn on <code>127.0.0.1:8062</code></td></tr><tr><td>Public URL</td><td><a href="https://demo-rodeo.dakidarts.com">https://demo-rodeo.dakidarts.com</a></td></tr><tr><td>Docs URL</td><td><a href="https://rodeo.dakidarts.com">https://rodeo.dakidarts.com</a></td></tr><tr><td>Edition</td><td><code>RODEO_ENV=demo</code>, <code>RODEO_EDITION=demo</code></td></tr><tr><td>Read-only</td><td>Writes are refused except sign-in, language and tracking</td></tr></tbody></table><div class="callout"><span class="ico"><i class="bi bi-info-circle" aria-hidden="true"></i></span><div><p>The demo shares the VPS with Zephai and Perfumz. Never reuse another app's port, database, media directory or service name.</p></div></div><h2>Production install</h2><span class="kicker">bash</span><pre><code># on the server
+git clone &lt;your-archive-or-repo&gt; /home/dakid/djapps/kinetika
+cd /home/dakid/djapps/kinetika
+python3 -m venv .venv &amp;&amp; .venv/bin/pip install -r requirements.txt
+cp .env.example .env &amp;&amp; $EDITOR .env      # secret key, hosts, database, providers
+.venv/bin/python manage.py migrate
+.venv/bin/python manage.py seed_rodeo
+.venv/bin/python manage.py createsuperuser
+.venv/bin/python manage.py collectstatic --noinput
+sudo systemctl enable --now rodeo-demo</code></pre><h2>Gunicorn</h2><span class="kicker">ini</span><pre><code>[Service]
+User=dakid
+WorkingDirectory=/home/dakid/djapps/kinetika
+EnvironmentFile=/home/dakid/djapps/kinetika/.env
+ExecStart=/home/dakid/djapps/kinetika/.venv/bin/gunicorn config.wsgi:application \
+  --bind 127.0.0.1:8062 --workers 3 --threads 2 --timeout 90</code></pre><h2>Nginx</h2><span class="kicker">nginx</span><pre><code>server {
+    server_name demo-rodeo.dakidarts.com;
+    location /static/ { alias /home/dakid/djapps/kinetika/staticfiles/; }
+    location /media/  { alias /home/dakid/djapps/kinetika/media/; }
+    location / { proxy_pass http://127.0.0.1:8062; proxy_set_header X-Forwarded-Proto $scheme; }
+}</code></pre><h2>Environment</h2><p>At minimum set <code>DJANGO_SECRET_KEY</code>, <code>DJANGO_ALLOWED_HOSTS</code>, <code>DJANGO_CSRF_TRUSTED_ORIGINS</code>, the database, and the media bucket if you use S3. All keys are listed in <a href="reference.html">Reference</a>.</p><h2>Health and logs</h2><span class="kicker">bash</span><pre><code>curl -fsS http://127.0.0.1:8062/healthz
+journalctl -u rodeo-demo -f
+ls -la /home/dakid/djapps/kinetika/media/</code></pre><h2>Backups</h2><p>Use the <code>backup</code> command on a timer and verify archives with <code>verify_backup</code>. Back up the database, media and your <code>.env</code> (secret key included) separately and securely.</p><h2>Documentation host</h2><p>The public docs are static files served by Nginx at <code>rodeo.dakidarts.com</code> from the <code>documentations/</code> repository. They deploy independently of the app.</p>
+</article><div class="doc-pager"><a href="operations.html"><span>Previous</span><b>Operations</b></a><a class="next" href="licensing.html"><span>Next</span><b>Licensing</b></a></div>
+<footer class="doc-footer">
+<span>&copy; 2026 Dakidarts&#174;. RODEO Documentation.</span>
+<div class="cols">
+<div><strong>Product</strong><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></div>
+<div><strong>Operate</strong><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="updates.html">Updates</a></div>
+<div><strong>Links</strong><a href="https://demo-rodeo.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/rodeo" target="_blank" rel="noopener">Buy on Dakidarts</a><a href="https://www.codester.com/" target="_blank" rel="noopener">Codester</a></div>
+</div>
+</footer>
+</div>
+</div>
+<div class="search-modal" id="docsSearch" role="dialog" aria-modal="true" aria-label="Search the manual" aria-hidden="true">
+<div class="search-box">
+<input type="search" placeholder="Search the manual…" aria-label="Search the manual" data-search-input autocomplete="off">
+<div class="search-results" data-search-results></div>
+</div>
+</div>
+<div class="lightbox" id="shotLightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" aria-hidden="true">
+<div class="lightbox-bar"><span data-lightbox-count>01 / 01</span><span data-lightbox-caption></span><button class="lightbox-close" type="button" data-lightbox-close>Close &#10005;</button></div>
+<button class="lightbox-nav prev" type="button" data-lightbox-prev aria-label="Previous screenshot">&#8592;</button>
+<img data-lightbox-image alt="">
+<button class="lightbox-nav next" type="button" data-lightbox-next aria-label="Next screenshot">&#8594;</button>
+</div>
+<script src="assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services · RODEO Documentation</title>
+<meta name="description" content="From a public inquiry to a signed proposal and a paid invoice.">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="canonical" href="https://rodeo.dakidarts.com/services.html">
+<meta property="og:title" content="Services · RODEO Documentation">
+<meta property="og:description" content="From a public inquiry to a signed proposal and a paid invoice.">
+<meta property="og:image" content="https://rodeo.dakidarts.com/assets/shots/home.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script>(function(){try{var t=localStorage.getItem('rodeo-docs-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<header class="doc-topbar">
+<button class="doc-icon-btn doc-menu-btn" type="button" data-menu-toggle aria-label="Open navigation" aria-expanded="false"><i class="bi bi-list" aria-hidden="true"></i></button>
+<a class="doc-brand" href="index.html">RODEO<span class="star" aria-hidden="true">&#10022;</span><small>DOCS / 1.0.0</small></a>
+<nav class="doc-topnav" aria-label="Top navigation">
+<a href="features.html">Features</a><a href="overview.html">Manual</a><a href="deployment.html">Deploy</a>
+<a href="https://demo-rodeo.dakidarts.com" target="_blank" rel="noopener">Live demo</a>
+<a class="buy" href="https://dakidarts.com/shop/rodeo" target="_blank" rel="noopener">Buy the script</a>
+<button class="doc-icon-btn" type="button" data-search-open aria-label="Search"><i class="bi bi-search" aria-hidden="true"></i></button>
+<button class="doc-icon-btn" type="button" data-theme-toggle aria-label="Switch theme"><i class="bi bi-sun" aria-hidden="true"></i></button>
+</nav>
+</header>
+<div class="doc-shell">
+<aside class="doc-side" id="docsNav">
+<button class="doc-side-search" type="button" data-search-open><i class="bi bi-search" aria-hidden="true"></i> Search the manual <kbd>&#8984;K</kbd></button>
+<div class="doc-side-group"><span class="doc-side-label">Start here</span><a class="doc-side-link" href="overview.html">Overview</a><a class="doc-side-link" href="installation.html">Installation</a><a class="doc-side-link" href="configuration.html">Configuration</a></div><div class="doc-side-group"><span class="doc-side-label">Product</span><a class="doc-side-link" href="features.html">Features</a><a class="doc-side-link" href="content-studio.html">Content Studio</a><a class="doc-side-link" href="commerce.html">Commerce</a><a class="doc-side-link is-active" href="services.html">Services</a><a class="doc-side-link" href="email-studio.html">Email &amp; newsletter</a><a class="doc-side-link" href="operations.html">Operations</a></div><div class="doc-side-group"><span class="doc-side-label">Operate</span><a class="doc-side-link" href="deployment.html">Deployment</a><a class="doc-side-link" href="licensing.html">Licensing</a><a class="doc-side-link" href="updates.html">Updates</a><a class="doc-side-link" href="distribution.html">Distribution</a><a class="doc-side-link" href="testing.html">Testing</a></div><div class="doc-side-group"><span class="doc-side-label">Reference</span><a class="doc-side-link" href="reference.html">Reference</a></div>
+<div class="doc-side-card"><strong>Live demo</strong><p>The full RODEO site, running on Dakidarts&#174; servers.</p><a href="https://demo-rodeo.dakidarts.com" target="_blank" rel="noopener">Open demo &#8594;</a></div>
+<div class="doc-side-meta"><span>Version 1.0.0</span><span>Django 5.2</span><span>Dakidarts&#174; / Codester</span></div>
+</aside>
+<div class="doc-main">
+<article class="doc-article">
+<div class="doc-crumbs"><a href="index.html">Docs</a><span aria-hidden="true">/</span><span>Product</span><span aria-hidden="true">/</span><span>Services</span></div>
+<span class="doc-kicker">Product / Workbench</span>
+<h1>Services</h1>
+<p class="lede">From a public inquiry to a signed proposal and a paid invoice.</p>
+<p>Services is a small agency workspace inside the site: it takes an inquiry from the public form and carries it to a paid invoice.</p><button class="shot shot--wide" type="button" data-shot="assets/shots/services.jpg" data-caption="The public services archive"><img src="assets/shots/services.jpg" alt="The public services archive" loading="lazy"><span>The public services archive <b>Captured from the app</b></span></button><h2>The pipeline</h2><table><thead><tr><th>Stage</th><th>What happens</th></tr></thead><tbody><tr><td>Inquiry</td><td>The public form creates a ServiceInquiry linked to the contact message, with a status and owner.</td></tr><tr><td>Engagement</td><td>Staff convert an inquiry into an engagement with a client, scope and milestones.</td></tr><tr><td>Proposal</td><td>A numbered proposal (PRO-YYYY-0001) with line items, discount, tax and a public token link.</td></tr><tr><td>Acceptance</td><td>The client accepts or declines publicly; acceptance creates the engagement invoice.</td></tr><tr><td>Invoice</td><td>A numbered invoice (INV-YYYY-0001) with a public view and a pay page.</td></tr><tr><td>Payment</td><td>Paying creates an order and starts the configured payment provider.</td></tr><tr><td>Delivery</td><td>Deliverables are private files or links served through UUID tokens.</td></tr><tr><td>Contract</td><td>Signature state is tracked on the engagement.</td></tr></tbody></table><h2>Public surfaces</h2><ul><li><code>/proposal/&lt;token&gt;/</code> · read and accept/decline.</li><li><code>/invoice/&lt;token&gt;/</code> · read and pay.</li><li><code>/deliverable/&lt;token&gt;/</code> · download a private file.</li><li><code>/careers/</code> and <code>/careers/&lt;slug&gt;/</code> · job openings and applications with resume upload.</li></ul><h2>In Space</h2><p>Inquiries, engagements, proposals, invoices, job openings and applications each have a paginated resource page, inline actions (convert, send, accept, mark paid, complete) and audit entries.</p>
+</article><div class="doc-pager"><a href="commerce.html"><span>Previous</span><b>Commerce</b></a><a class="next" href="email-studio.html"><span>Next</span><b>Email &amp; newsletter</b></a></div>
+<footer class="doc-footer">
+<span>&copy; 2026 Dakidarts&#174;. RODEO Documentation.</span>
+<div class="cols">
+<div><strong>Product</strong><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></div>
+<div><strong>Operate</strong><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="updates.html">Updates</a></div>
+<div><strong>Links</strong><a href="https://demo-rodeo.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/rodeo" target="_blank" rel="noopener">Buy on Dakidarts</a><a href="https://www.codester.com/" target="_blank" rel="noopener">Codester</a></div>
+</div>
+</footer>
+</div>
+</div>
+<div class="search-modal" id="docsSearch" role="dialog" aria-modal="true" aria-label="Search the manual" aria-hidden="true">
+<div class="search-box">
+<input type="search" placeholder="Search the manual…" aria-label="Search the manual" data-search-input autocomplete="off">
+<div class="search-results" data-search-results></div>
+</div>
+</div>
+<div class="lightbox" id="shotLightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" aria-hidden="true">
+<div class="lightbox-bar"><span data-lightbox-count>01 / 01</span><span data-lightbox-caption></span><button class="lightbox-close" type="button" data-lightbox-close>Close &#10005;</button></div>
+<button class="lightbox-nav prev" type="button" data-lightbox-prev aria-label="Previous screenshot">&#8592;</button>
+<img data-lightbox-image alt="">
+<button class="lightbox-nav next" type="button" data-lightbox-next aria-label="Next screenshot">&#8594;</button>
+</div>
+<script src="assets/docs.js"></script>
+</body>
+</html>

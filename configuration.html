@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Configuration · RODEO Documentation</title>
+<meta name="description" content="One settings console for the brand, the theme, the shop and the integrations.">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="canonical" href="https://rodeo.dakidarts.com/configuration.html">
+<meta property="og:title" content="Configuration · RODEO Documentation">
+<meta property="og:description" content="One settings console for the brand, the theme, the shop and the integrations.">
+<meta property="og:image" content="https://rodeo.dakidarts.com/assets/shots/home.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script>(function(){try{var t=localStorage.getItem('rodeo-docs-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<header class="doc-topbar">
+<button class="doc-icon-btn doc-menu-btn" type="button" data-menu-toggle aria-label="Open navigation" aria-expanded="false"><i class="bi bi-list" aria-hidden="true"></i></button>
+<a class="doc-brand" href="index.html">RODEO<span class="star" aria-hidden="true">&#10022;</span><small>DOCS / 1.0.0</small></a>
+<nav class="doc-topnav" aria-label="Top navigation">
+<a href="features.html">Features</a><a href="overview.html">Manual</a><a href="deployment.html">Deploy</a>
+<a href="https://demo-rodeo.dakidarts.com" target="_blank" rel="noopener">Live demo</a>
+<a class="buy" href="https://dakidarts.com/shop/rodeo" target="_blank" rel="noopener">Buy the script</a>
+<button class="doc-icon-btn" type="button" data-search-open aria-label="Search"><i class="bi bi-search" aria-hidden="true"></i></button>
+<button class="doc-icon-btn" type="button" data-theme-toggle aria-label="Switch theme"><i class="bi bi-sun" aria-hidden="true"></i></button>
+</nav>
+</header>
+<div class="doc-shell">
+<aside class="doc-side" id="docsNav">
+<button class="doc-side-search" type="button" data-search-open><i class="bi bi-search" aria-hidden="true"></i> Search the manual <kbd>&#8984;K</kbd></button>
+<div class="doc-side-group"><span class="doc-side-label">Start here</span><a class="doc-side-link" href="overview.html">Overview</a><a class="doc-side-link" href="installation.html">Installation</a><a class="doc-side-link is-active" href="configuration.html">Configuration</a></div><div class="doc-side-group"><span class="doc-side-label">Product</span><a class="doc-side-link" href="features.html">Features</a><a class="doc-side-link" href="content-studio.html">Content Studio</a><a class="doc-side-link" href="commerce.html">Commerce</a><a class="doc-side-link" href="services.html">Services</a><a class="doc-side-link" href="email-studio.html">Email &amp; newsletter</a><a class="doc-side-link" href="operations.html">Operations</a></div><div class="doc-side-group"><span class="doc-side-label">Operate</span><a class="doc-side-link" href="deployment.html">Deployment</a><a class="doc-side-link" href="licensing.html">Licensing</a><a class="doc-side-link" href="updates.html">Updates</a><a class="doc-side-link" href="distribution.html">Distribution</a><a class="doc-side-link" href="testing.html">Testing</a></div><div class="doc-side-group"><span class="doc-side-label">Reference</span><a class="doc-side-link" href="reference.html">Reference</a></div>
+<div class="doc-side-card"><strong>Live demo</strong><p>The full RODEO site, running on Dakidarts&#174; servers.</p><a href="https://demo-rodeo.dakidarts.com" target="_blank" rel="noopener">Open demo &#8594;</a></div>
+<div class="doc-side-meta"><span>Version 1.0.0</span><span>Django 5.2</span><span>Dakidarts&#174; / Codester</span></div>
+</aside>
+<div class="doc-main">
+<article class="doc-article">
+<div class="doc-crumbs"><a href="index.html">Docs</a><span aria-hidden="true">/</span><span>Start here</span><span aria-hidden="true">/</span><span>Configuration</span></div>
+<span class="doc-kicker">Start here / Rebrand</span>
+<h1>Configuration</h1>
+<p class="lede">One settings console for the brand, the theme, the shop and the integrations.</p>
+<p>Nothing visible is hardcoded. Brand, contacts, socials, colours and fonts are edited in <strong>Space → Settings</strong> and stored in the database; infrastructure values come from the environment.</p><button class="shot shot--wide" type="button" data-shot="assets/shots/space-settings.jpg" data-caption="Settings, with tabs for branding, appearance, commerce, email, payments, integrations, security and advanced"><img src="assets/shots/space-settings.jpg" alt="Settings, with tabs for branding, appearance, commerce, email, payments, integrations, security and advanced" loading="lazy"><span>Settings, with tabs for branding, appearance, commerce, email, payments, integrations, security and advanced <b>Captured from the app</b></span></button><h2>Settings tabs</h2><table><thead><tr><th>Tab</th><th>Controls</th></tr></thead><tbody><tr><td>General</td><td>Brand name, legal name, tagline, description, canonical URL</td></tr><tr><td>Branding</td><td>Logo, mark, favicon, Open Graph image, contacts, address, social handles</td></tr><tr><td>Appearance</td><td>Theme preset, display and body fonts, font URL, dark and light colour tokens, radius, custom CSS</td></tr><tr><td>Commerce</td><td>Currency, tax rate, supported currencies, shop toggles</td></tr><tr><td>Email</td><td>SMTP and provider credentials, default sender, test email</td></tr><tr><td>Payments</td><td>Stripe, PayPal and Flutterwave keys and webhook secrets</td></tr><tr><td>Integrations</td><td>S3, CloudFront, LicenseHub and other credentials (encrypted)</td></tr><tr><td>Security</td><td>Staff invitations, password change, MFA policy</td></tr><tr><td>Advanced</td><td>Feature flags, maintenance mode, backups, deployment info</td></tr></tbody></table><h2>Theme tokens</h2><p>The theme editor writes validated CSS custom properties. Dark and light are separate token sets, and both are used by the public site, the dashboard and transactional email.</p><span class="kicker">css</span><pre><code>:root {
+  --bg-main: #0B0B0B; --text-main: #FFFFFF;
+  --accent-1: #D0F53A; --accent-2: #FF5826;
+  --font-display: &#x27;Anton&#x27;, sans-serif;
+  --font-body: &#x27;Space Grotesk&#x27;, sans-serif;
+}</code></pre><h2>Environment variables</h2><p>Infrastructure settings live in <code>.env</code>: secret key, hosts, database, media storage, SMTP, payment keys, LicenseHub URL and limits. The full list is in <a href="reference.html">Reference</a>.</p><div class="callout callout--warn"><span class="ico"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span><div><p>Credential fields entered in the dashboard are encrypted with a key derived from <code>SECRET_KEY</code>. Changing the secret key invalidates stored integration credentials.</p></div></div>
+</article><div class="doc-pager"><a href="installation.html"><span>Previous</span><b>Installation</b></a><a class="next" href="features.html"><span>Next</span><b>Features</b></a></div>
+<footer class="doc-footer">
+<span>&copy; 2026 Dakidarts&#174;. RODEO Documentation.</span>
+<div class="cols">
+<div><strong>Product</strong><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></div>
+<div><strong>Operate</strong><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="updates.html">Updates</a></div>
+<div><strong>Links</strong><a href="https://demo-rodeo.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/rodeo" target="_blank" rel="noopener">Buy on Dakidarts</a><a href="https://www.codester.com/" target="_blank" rel="noopener">Codester</a></div>
+</div>
+</footer>
+</div>
+</div>
+<div class="search-modal" id="docsSearch" role="dialog" aria-modal="true" aria-label="Search the manual" aria-hidden="true">
+<div class="search-box">
+<input type="search" placeholder="Search the manual…" aria-label="Search the manual" data-search-input autocomplete="off">
+<div class="search-results" data-search-results></div>
+</div>
+</div>
+<div class="lightbox" id="shotLightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" aria-hidden="true">
+<div class="lightbox-bar"><span data-lightbox-count>01 / 01</span><span data-lightbox-caption></span><button class="lightbox-close" type="button" data-lightbox-close>Close &#10005;</button></div>
+<button class="lightbox-nav prev" type="button" data-lightbox-prev aria-label="Previous screenshot">&#8592;</button>
+<img data-lightbox-image alt="">
+<button class="lightbox-nav next" type="button" data-lightbox-next aria-label="Next screenshot">&#8594;</button>
+</div>
+<script src="assets/docs.js"></script>
+</body>
+</html>
