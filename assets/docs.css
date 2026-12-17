@@ -242,3 +242,9 @@ tr:hover td { background: rgba(255, 255, 255, .03); }
 [dir="rtl"] .doc-side { border-right: 0; border-left: 3px solid var(--line); }
 [dir="rtl"] .doc-side-link { border-left: 0; border-right: 2px solid transparent; }
 [dir="rtl"] .doc-side-link:hover { border-right-color: var(--lime); }
+
+/* Brand mark + landing gallery */
+.doc-brand-mark { height: 30px; width: auto; display: block; flex: none; }
+.landing .shot-grid { max-width: 1180px; margin: 0 auto; }
+.landing-section.docs-gallery .shot { background: var(--ink-2); }
+.landing-section .docs-gallery-sub { color: var(--muted); max-width: 64ch; margin: -6px 0 20px; }

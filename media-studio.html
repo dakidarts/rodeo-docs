@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media &amp; banners · RODEO Documentation</title>
+<meta name="description" content="The media library with S3 + CloudFront sync, telemetry drawer and poster-style Banner Studio.">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="canonical" href="https://rodeo.dakidarts.com/media-studio.html">
+<meta property="og:title" content="Media &amp; banners · RODEO Documentation">
+<meta property="og:description" content="The media library with S3 + CloudFront sync, telemetry drawer and poster-style Banner Studio.">
+<meta property="og:image" content="https://rodeo.dakidarts.com/assets/shots/home.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script>(function(){try{var t=localStorage.getItem('rodeo-docs-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<header class="doc-topbar">
+<button class="doc-icon-btn doc-menu-btn" type="button" data-menu-toggle aria-label="Open navigation" aria-expanded="false"><i class="bi bi-list" aria-hidden="true"></i></button>
+<a class="doc-brand" href="index.html"><img class="doc-brand-mark" src="assets/logo.svg" alt="" width="30" height="30">RODEO<small>DOCS / 1.0.0</small></a>
+<nav class="doc-topnav" aria-label="Top navigation">
+<a href="features.html">Features</a><a href="overview.html">Manual</a><a href="deployment.html">Deploy</a>
+<a href="https://demo-rodeo.dakidarts.com" target="_blank" rel="noopener">Live demo</a>
+<a class="buy" href="https://dakidarts.com/shop/rodeo" target="_blank" rel="noopener">Buy the script</a>
+<button class="doc-icon-btn" type="button" data-search-open aria-label="Search"><i class="bi bi-search" aria-hidden="true"></i></button>
+<button class="doc-icon-btn" type="button" data-theme-toggle aria-label="Switch theme"><i class="bi bi-sun" aria-hidden="true"></i></button>
+</nav>
+</header>
+<div class="doc-shell">
+<aside class="doc-side" id="docsNav">
+<button class="doc-side-search" type="button" data-search-open><i class="bi bi-search" aria-hidden="true"></i> Search the manual <kbd>&#8984;K</kbd></button>
+<div class="doc-side-group"><span class="doc-side-label">Start here</span><a class="doc-side-link" href="overview.html">Overview</a><a class="doc-side-link" href="installation.html">Installation</a><a class="doc-side-link" href="configuration.html">Configuration</a></div><div class="doc-side-group"><span class="doc-side-label">Product</span><a class="doc-side-link" href="features.html">Features</a><a class="doc-side-link" href="content-studio.html">Content Studio</a><a class="doc-side-link is-active" href="media-studio.html">Media &amp; banners</a><a class="doc-side-link" href="commerce.html">Commerce</a><a class="doc-side-link" href="services.html">Services</a><a class="doc-side-link" href="email-studio.html">Email &amp; newsletter</a><a class="doc-side-link" href="operations.html">Operations</a></div><div class="doc-side-group"><span class="doc-side-label">Operate</span><a class="doc-side-link" href="deployment.html">Deployment</a><a class="doc-side-link" href="licensing.html">Licensing</a><a class="doc-side-link" href="updates.html">Updates</a><a class="doc-side-link" href="distribution.html">Distribution</a><a class="doc-side-link" href="testing.html">Testing</a></div><div class="doc-side-group"><span class="doc-side-label">Reference</span><a class="doc-side-link" href="reference.html">Reference</a></div>
+<div class="doc-side-card"><strong>Live demo</strong><p>The full RODEO site, running on Dakidarts&#174; servers.</p><a href="https://demo-rodeo.dakidarts.com" target="_blank" rel="noopener">Open demo &#8594;</a></div>
+<div class="doc-side-meta"><span>Version 1.0.0</span><span>Django 5.2</span><span>Dakidarts&#174; / Codester</span></div>
+</aside>
+<div class="doc-main">
+<article class="doc-article">
+<div class="doc-crumbs"><a href="index.html">Docs</a><span aria-hidden="true">/</span><span>Product</span><span aria-hidden="true">/</span><span>Media &amp; banners</span></div>
+<span class="doc-kicker">Product / Assets</span>
+<h1>Media &amp; banners</h1>
+<p class="lede">The media library with S3 + CloudFront sync, telemetry drawer and poster-style Banner Studio.</p>
+<p>The media library is the single source of public assets, and Banner Studio is the poster-style campaign layer on top of it.</p><button class="shot shot--wide" type="button" data-shot="assets/shots/space-media.jpg" data-caption="The media library workbench with folder/type sidebar, selection bar and media grid"><img src="assets/shots/space-media.jpg" alt="The media library workbench with folder/type sidebar, selection bar and media grid" loading="lazy"><span>The media library workbench with folder/type sidebar, selection bar and media grid <b>Captured from the app</b></span></button><h2>Media library workbench</h2><ul><li>Left sidebar filters by folder, type and trash; stats show asset count, storage used and per-kind usage.</li><li>Search title, alt, caption and filename; filter by kind; select all and apply bulk trash, restore, purge, move, regenerate or sync.</li><li>Upload drawer supports drag and drop, multi-file queue, folder assignment, title/alt text and live progress.</li><li>Right-side telemetry drawer shows preview, storage/CDN status, dimensions, format, checksum, focal point, variants, crop presets, usage links and an activity timeline.</li><li>Edit metadata, tags, folder, focal point and visibility inline; regenerate variants, replace the file, copy URL/CSS or move to trash with usage guards.</li><li>Soft-delete trash keeps assets until restored or permanently purged; used assets require explicit confirmation.</li></ul><button class="shot shot--wide" type="button" data-shot="assets/shots/space-media-drawer.jpg" data-caption="The media library right-side drawer with telemetry, crops, usages and edit form"><img src="assets/shots/space-media-drawer.jpg" alt="The media library right-side drawer with telemetry, crops, usages and edit form" loading="lazy"><span>The media library right-side drawer with telemetry, crops, usages and edit form <b>Captured from the app</b></span></button><h2>S3 + CloudFront wired end-to-end</h2><ul><li>Credentials, bucket, region, endpoint, CloudFront domain, distribution ID and CDN-only mode are stored encrypted from Space Settings Integrations and applied at runtime without a redeploy; environment values remain a fallback.</li><li>Originals and generated WebP variants share the same public storage, so thumbnails follow the same CDN path.</li><li>Local-to-CDN sync is one button or manage.py sync_media_cdn: uploads local originals and variants to S3 and invalidates CloudFront.</li><li>CDN-only mode serves every public asset URL from CloudFront even while files are still local, ready for a staged sync.</li><li>Replacing a file automatically invalidates the old paths; the health page reports storage readiness.</li></ul><h2>Banner Studio</h2><ul><li>Twelve built-in templates: announcement and urgent bars, hero strips, inline image/video cards, tour promo, and popup card, lead-magnet image, popup video and notice layouts.</li><li>Rich body copy with the same WYSIWYG toolbar, eyebrow, badge, title, subtitle, primary and secondary buttons, image picker from the media library, video asset or external URL, poster fallback and alt text.</li><li>Live preview in the editor with device widths, template gallery, undo/redo, scheduling, priority, path targeting, popup delay, dismissal frequency and authenticated-visitor switch.</li><li>Public rendering tracks impressions, primary and secondary CTA clicks, and remembers dismissal per browser using the configured frequency.</li></ul><button class="shot shot--wide" type="button" data-shot="assets/shots/space-banners.jpg" data-caption="Banner Studio library with template gallery and live preview cards"><img src="assets/shots/space-banners.jpg" alt="Banner Studio library with template gallery and live preview cards" loading="lazy"><span>Banner Studio library with template gallery and live preview cards <b>Captured from the app</b></span></button><button class="shot shot--wide" type="button" data-shot="assets/shots/banner-studio.jpg" data-caption="Banner Studio editor with popup, image and video template controls"><img src="assets/shots/banner-studio.jpg" alt="Banner Studio editor with popup, image and video template controls" loading="lazy"><span>Banner Studio editor with popup, image and video template controls <b>Captured from the app</b></span></button>
+</article><div class="doc-pager"><a href="content-studio.html"><span>Previous</span><b>Content Studio</b></a><a class="next" href="commerce.html"><span>Next</span><b>Commerce</b></a></div>
+<footer class="doc-footer">
+<span>&copy; 2026 Dakidarts&#174;. RODEO Documentation.</span>
+<div class="cols">
+<div><strong>Product</strong><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></div>
+<div><strong>Operate</strong><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="updates.html">Updates</a></div>
+<div><strong>Links</strong><a href="https://demo-rodeo.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/rodeo" target="_blank" rel="noopener">Buy on Dakidarts</a><a href="https://www.codester.com/" target="_blank" rel="noopener">Codester</a></div>
+</div>
+</footer>
+</div>
+</div>
+<div class="search-modal" id="docsSearch" role="dialog" aria-modal="true" aria-label="Search the manual" aria-hidden="true">
+<div class="search-box">
+<input type="search" placeholder="Search the manual…" aria-label="Search the manual" data-search-input autocomplete="off">
+<div class="search-results" data-search-results></div>
+</div>
+</div>
+<div class="lightbox" id="shotLightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" aria-hidden="true">
+<div class="lightbox-bar"><span data-lightbox-count>01 / 01</span><span data-lightbox-caption></span><button class="lightbox-close" type="button" data-lightbox-close>Close &#10005;</button></div>
+<button class="lightbox-nav prev" type="button" data-lightbox-prev aria-label="Previous screenshot">&#8592;</button>
+<img data-lightbox-image alt="">
+<button class="lightbox-nav next" type="button" data-lightbox-next aria-label="Next screenshot">&#8594;</button>
+</div>
+<script src="assets/docs.js"></script>
+</body>
+</html>
